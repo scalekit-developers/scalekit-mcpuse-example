@@ -74,7 +74,7 @@ Follow the [MCP Auth quickstart](https://docs.scalekit.com/authenticate/mcp/quic
 ## 2. Configure this repo
 
 ```bash
-git clone git@github.com:scalekit-developers/scalekit-mcpuse-example.git
+git clone https://github.com/scalekit-developers/scalekit-mcpuse-example.git
 cd scalekit-mcpuse-example
 npm install
 cp .env.example .env
