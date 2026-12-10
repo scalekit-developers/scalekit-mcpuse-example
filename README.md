@@ -129,6 +129,20 @@ oauth: oauthScalekitProvider({
 
 Scalekit also publishes a [MCP auth troubleshooting](https://docs.scalekit.com/authenticate/mcp/troubleshooting/) guide.
 
+
+## Changing the public URL
+
+1. Set **Server URL** in Scalekit to that origin + `/mcp` (no trailing slash).
+2. Set `MCP_URL` to the same string.
+3. Rebuild and restart (`npx mcp-use build && npm start`).
+
+## Security
+
+- Do not put client secrets, API keys, or personal environment URLs in this repository.
+- `.env` is gitignored. Commit only `.env.example`.
+- This process never calls Scalekit with a client secret. It only verifies bearer tokens.
+- `MCP_USE_OAUTH_DEBUG=1` decodes the JWT payload for `iss` / `aud` / `sub`. It does not print the token.
+
 ## Docs
 
 - [Authenticate an mcp-use server with Scalekit](docs/v2/typescript/server/authentication/providers/scalekit.mdx)
