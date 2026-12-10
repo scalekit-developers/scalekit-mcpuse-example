@@ -29,7 +29,7 @@ No scopes beyond what the host requests at consent. Tools read identity from the
 | `SCALEKIT_ENVIRONMENT_URL` | app.scalekit.com → Developers → Settings → API Credentials. The developer pastes these | yes |
 | `SCALEKIT_RESOURCE_ID` | Dashboard → MCP servers → your server → Resource ID (`res_…`). The developer pastes it | yes |
 | `MCP_URL` | Must match the Server URL above exactly (no trailing slash). Sample already matches | yes |
-| `MCP_USE_OAUTH_DEBUG` | Optional. Set to `1` to log JWT `iss` / `aud` / `sub` on verify failures (never the raw token). Leave empty or `0` | no |
+| `MCP_USE_OAUTH_DEBUG` | Optional. Set to `1` to log JWT `iss` / `aud` / `sub` on verify failures (never the raw token). Leave empty to keep debug off (any non-empty value is truthy) | no |
 
 ## Setup and run (from this folder)
 ```bash
@@ -50,7 +50,7 @@ Custom mcp-use OAuth provider in `oauth/scalekit.ts`: jose `jwtVerify` against J
 - Deploy behind a public URL: set Server URL in the dashboard and `MCP_URL` in `.env` to the same public origin + `/mcp` (no trailing slash), then restart.
 
 ## Gotchas
-- Audience mismatch: the Server URL in `.env` (`MCP_URL`) must match the dashboard's Server URL exactly. A token for another URL is rejected with 401.
+- Audience mismatch: dashboard Server URL and `MCP_URL` must match (metadata `resource` and token `aud` when Server URL is set). JWT verify still requires `aud` to include `SCALEKIT_RESOURCE_ID`. A token for another resource id is rejected with 401.
 - Toggling dynamic client registration or CIMD in the dashboard: restart the server, since some frameworks cache the authorization server's details. Reconnect the MCP host after the toggle.
 - `unexpected "iss" claim value`: a workspace created before 2026-10-21 issues tokens with the environment URL as issuer until Resource bound issuer is turned on for the MCP server (docs: Migrate to the new MCP spec).
 - Node.js ≥ 22.22.2 (`package.json` engines).
