@@ -18,3 +18,7 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# Scalekit skill install (npx skills add)
+.agents/
+skills-lock.json
